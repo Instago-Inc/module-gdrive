@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>gdrive Documentation</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 48px 24px;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+      .intro {
+        font-size: 16px;
+        color: #e2e8f0;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #cbd5f5;
+      }
+      ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+      }
+      a {
+        color: #93c5fd;
+      }
+      .section {
+        margin-top: 28px;
+      }
+      .muted {
+        color: #94a3b8;
+        font-size: 14px;
+        margin: 6px 0 0;
+      }
+      .code {
+        background: #0b1220;
+        border: 1px solid #1e293b;
+        border-radius: 10px;
+        padding: 16px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>module/gdrive - V8 module</h1>
+      <p class="intro">Google Drive is a central place to keep files and folders in sync across teams and workflows. This module gives your automations a simple, consistent way to work with Drive content when you need it, without pulling heavy logic into steps.</p>
+      <p class="muted">Learn more at <a href="https://instago.ai" target="_blank" rel="noopener">https://instago.ai</a>.</p>
+      <div class="section">
+        <h2>Technical reference</h2>
+        <h1>module/gdrive - V8 module</h1>
+<p>Google Drive is a central place to keep files and folders in sync across teams and workflows. This module gives your automations a simple, consistent way to work with Drive content when you need it, without pulling heavy logic into steps.</p>
+<p>It is designed to be straightforward and dependable for everyday file tasks like listing, searching, uploading, and sharing. Learn more about Instago at https://instago.ai.</p>
+<h2>Technical reference</h2>
+<h3>Exports</h3>
+<ul>
+<li><code>configure({ userId? })</code></li>
+<li><code>list({ maxResults?, parent?, query?, scope? })</code></li>
+<li><code>search({ query, maxResults?, scope? })</code></li>
+<li><code>get({ fileId, fields?, scope? })</code></li>
+<li><code>url({ fileId })</code></li>
+<li><code>copy({ fileId, name?, parent?, scope? })</code></li>
+<li><code>upload({ path?, dataBase64?, name?, parent?, mimeType?, scope? })</code></li>
+<li><code>download({ fileId, outPath, format?, scope? })</code></li>
+<li><code>mkdir({ name, parent?, scope? })</code></li>
+<li><code>rename({ fileId, name, scope? })</code></li>
+<li><code>move({ fileId, parent, scope? })</code></li>
+<li><code>remove({ fileId, scope? })</code></li>
+<li><code>permissions({ fileId, scope? })</code></li>
+<li><code>share({ fileId, email, role?, type?, scope? })</code></li>
+<li><code>unshare({ fileId, permissionId, scope? })</code></li>
+</ul>
+<h3>Usage</h3>
+<pre class="code"><code>
+const gdrive = require(&#x27;gdrive@latest&#x27;);
+
+// Optional: set a default user for auth (defaults to &quot;me&quot;).
+gdrive.configure({ userId: &#x27;me&#x27; });
+</code></pre>
+<h3>Configuration</h3>
+<ul>
+<li><code>configure({ userId })</code> sets the default Google user id used for auth.</li>
+<li><code>scope</code> may be a string or array and is passed to <code>gauth@latest</code> internally.</li>
+</ul>
+<h3>Examples</h3>
+<p>List, search, and metadata:</p>
+<pre class="code"><code>
+const gdrive = require(&#x27;gdrive@latest&#x27;);
+
+const listRes = await gdrive.list({ maxResults: 20 });
+const searchRes = await gdrive.search({ query: &#x27;invoice&#x27;, maxResults: 20 });
+const getRes = await gdrive.get({ fileId: &#x27;FILE_ID&#x27; });
+const viewUrl = gdrive.url({ fileId: &#x27;FILE_ID&#x27; });
+</code></pre>
+<p>Upload and download:</p>
+<pre class="code"><code>
+const gdrive = require(&#x27;gdrive@latest&#x27;);
+
+await gdrive.upload({ path: &#x27;reports/report.pdf&#x27;, parent: &#x27;FOLDER_ID&#x27; });
+await gdrive.upload({ dataBase64: &#x27;BASE64_DATA&#x27;, name: &#x27;report.pdf&#x27;, mimeType: &#x27;application/pdf&#x27; });
+await gdrive.download({ fileId: &#x27;FILE_ID&#x27;, outPath: &#x27;downloads/file.bin&#x27; });
+await gdrive.download({ fileId: &#x27;FILE_ID&#x27;, format: &#x27;pdf&#x27;, outPath: &#x27;downloads/export.pdf&#x27; });
+</code></pre>
+<p>Organize and share:</p>
+<pre class="code"><code>
+const gdrive = require(&#x27;gdrive@latest&#x27;);
+
+await gdrive.mkdir({ name: &#x27;New Folder&#x27;, parent: &#x27;PARENT_ID&#x27; });
+await gdrive.rename({ fileId: &#x27;FILE_ID&#x27;, name: &#x27;New Name&#x27; });
+await gdrive.move({ fileId: &#x27;FILE_ID&#x27;, parent: &#x27;DESTINATION_ID&#x27; });
+await gdrive.permissions({ fileId: &#x27;FILE_ID&#x27; });
+await gdrive.share({ fileId: &#x27;FILE_ID&#x27;, email: &#x27;user@example.com&#x27;, role: &#x27;reader&#x27; });
+await gdrive.unshare({ fileId: &#x27;FILE_ID&#x27;, permissionId: &#x27;PERMISSION_ID&#x27; });
+</code></pre>
+<h3>Storage behavior</h3>
+<ul>
+<li><code>upload</code> reads from <code>sys.storage.get(&#x27;gdrive&#x27;)</code> when <code>path</code> is provided.</li>
+<li><code>download</code> saves to <code>sys.storage.get(&#x27;gdrive&#x27;)</code> at <code>outPath</code>.</li>
+</ul>
+      </div>
+      
+    </main>
+  </body>
+</html>

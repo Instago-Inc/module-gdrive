@@ -1,0 +1,17 @@
+{
+  "name": "@instago/gdrive",
+  "version": "1.0.1",
+  "description": "Module gdrive",
+  "main": "index.js",
+  "type": "commonjs",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "instago",
+    "gdrive"
+  ],
+  "files": [
+    "index.js",
+    "ReadMe.MD",
+    "LICENSE"
+  ]
+}
