@@ -1,4 +1,4 @@
-// Google Drive helper using gauth@1.0.0 and Drive REST API.
+// Google Drive helper using gauth@latest and Drive REST API.
 //
 // API (selected):
 // - configure({ userId? })
@@ -18,12 +18,12 @@
 // - unshare({ fileId, permissionId, scope? })
 
 (function() {
-  const httpx = require('http@1.0.0');
-  const auth = require('auth@1.0.0');
-  const gauth = require('gauth@1.0.0');
-  const qs = require('qs@1.0.0');
-  const json = require('json@1.0.0');
-  const b64 = require('b64@1.0.0');
+  const httpx = require('http@latest');
+  const auth = require('auth@latest');
+  const gauth = require('gauth@latest');
+  const qs = require('qs@latest');
+  const json = require('json@latest');
+  const b64 = require('b64@latest');
 
   const DRIVE_BASE = 'https://www.googleapis.com/drive/v3';
   const UPLOAD_BASE = 'https://www.googleapis.com/upload/drive/v3';
